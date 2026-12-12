@@ -130,9 +130,21 @@
       letter-spacing: 2px;
       text-transform: uppercase;
       color: #ffb3d1;
-      margin-bottom: 18px;
+      margin-bottom: 6px;
       text-align: center;
       animation: pulseText 2s infinite;
+    }
+
+    .volume-hint-sub {
+      font-size: 0.74rem;
+      letter-spacing: 0.8px;
+      color: #ffd166;
+      background: rgba(255, 77, 136, 0.16);
+      border: 1px solid rgba(255, 179, 209, 0.28);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+      text-align: center;
     }
 
     @keyframes pulseText {
@@ -316,6 +328,71 @@
       cursor: grabbing;
     }
 
+    /* ==================== DYNAMIC VOICE TEXT BANNER ==================== */
+    .voice-banner {
+      position: fixed;
+      top: 66px;
+      left: 50%;
+      transform: translateX(-50%) scale(0.92);
+      z-index: 95;
+      width: 90%;
+      max-width: 460px;
+      padding: 12px 20px;
+      border-radius: 999px;
+      background: rgba(28, 6, 36, 0.82);
+      backdrop-filter: blur(12px);
+      text-align: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.35s ease, transform 0.35s ease;
+      overflow: hidden;
+      box-shadow: 0 0 22px rgba(255, 77, 136, 0.65), inset 0 0 14px rgba(255, 117, 143, 0.35);
+    }
+
+    /* Rotating Pink Border Highlight Around Voice Text */
+    .voice-banner::before {
+      content: "";
+      position: absolute;
+      inset: -2px;
+      border-radius: 999px;
+      padding: 2px;
+      background: linear-gradient(90deg, #ff1e7a, #ff85b3, #ffd166, #ff4d88, #ff1e7a);
+      background-size: 300% 100%;
+      animation: pinkBorderRun 2s linear infinite;
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+    }
+
+    @keyframes pinkBorderRun {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 300% 50%; }
+    }
+
+    .voice-banner.active {
+      opacity: 1;
+      transform: translateX(-50%) scale(1);
+    }
+
+    .voice-word {
+      display: inline-block;
+      margin: 0 3px;
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: rgba(255, 214, 231, 0.55);
+      transition: transform 0.25s ease, color 0.25s ease, text-shadow 0.25s ease;
+    }
+
+    .voice-word.lit {
+      color: #fff;
+      transform: scale(1.14);
+      text-shadow:
+        0 0 8px #ff4d88,
+        0 0 18px #ff1e7a,
+        0 0 28px #ff85b3;
+    }
+
     /* ==================== STAGE 2: BIRTHDAY CELEBRATION CARD ==================== */
     #celebration-stage {
       display: none;
@@ -323,7 +400,7 @@
       z-index: 25;
       width: 92%;
       max-width: 520px;
-      margin: 70px auto 35px;
+      margin: 118px auto 35px;
       background: rgba(255, 255, 255, 0.1);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
@@ -531,6 +608,9 @@
   <!-- Fullscreen Celebration Canvas -->
   <canvas id="celebration-canvas"></canvas>
 
+  <!-- Dynamic Synced Voice Caption -->
+  <div class="voice-banner" id="voice-banner"></div>
+
   <!-- Top Controls -->
   <div class="controls-bar" id="controls-bar">
     <button class="ctrl-btn" id="voice-btn" title="Replay Voice Wish">🗣️ Voice Wish</button>
@@ -540,6 +620,7 @@
   <!-- STAGE 1: SWIPE ENVELOPE -->
   <div id="envelope-stage">
     <div class="envelope-hint-top">A Special Surprise For You</div>
+    <div class="volume-hint-sub">🔊 Turn Up Volume on Your Phone</div>
 
     <div class="envelope-wrapper" id="envelope-wrapper">
       <div class="envelope-body">
@@ -679,12 +760,51 @@
       }
     }
 
-    /* ==================== VOICE WISH ==================== */
+    /* ==================== VOICE WISH + SYNCED GLOWING TEXT ==================== */
+    const voiceBanner = document.getElementById('voice-banner');
+    const wishPhrase = "Happy Birthday, Mage Manika! I love you so much!";
+    const wishWords = wishPhrase.split(" ");
+    let captionTimers = [];
+
+    function renderVoiceBanner() {
+      voiceBanner.innerHTML = wishWords
+        .map((w, idx) => `<span class="voice-word" id="vw-${idx}">${w}</span>`)
+        .join(" ");
+    }
+    renderVoiceBanner();
+
+    function clearCaptionTimers() {
+      captionTimers.forEach(t => clearTimeout(t));
+      captionTimers = [];
+    }
+
+    function startSyncedCaptionAnimation() {
+      clearCaptionTimers();
+      renderVoiceBanner();
+      voiceBanner.classList.add('active');
+
+      wishWords.forEach((_, idx) => {
+        const t = setTimeout(() => {
+          document.querySelectorAll('.voice-word').forEach(el => el.classList.remove('lit'));
+          const currentEl = document.getElementById(`vw-${idx}`);
+          if (currentEl) currentEl.classList.add('lit');
+        }, idx * 360);
+        captionTimers.push(t);
+      });
+
+      const hideTimer = setTimeout(() => {
+        voiceBanner.classList.remove('active');
+      }, wishWords.length * 360 + 1800);
+      captionTimers.push(hideTimer);
+    }
+
     function speakBirthdayWish() {
+      startSyncedCaptionAnimation();
+
       if (!('speechSynthesis' in window)) return;
       window.speechSynthesis.cancel();
 
-      const utterance = new SpeechSynthesisUtterance("Happy Birthday, Mage Manika! I love you so much!");
+      const utterance = new SpeechSynthesisUtterance(wishPhrase);
       utterance.lang = 'en-US';
       utterance.rate = 0.92;
       utterance.pitch = 1.1;
@@ -695,6 +815,10 @@
         /female|samantha|zira|victoria|google us english/i.test(v.name)
       );
       if (preferredVoice) utterance.voice = preferredVoice;
+
+      utterance.onend = () => {
+        setTimeout(() => voiceBanner.classList.remove('active'), 900);
+      };
 
       window.speechSynthesis.speak(utterance);
     }
@@ -838,7 +962,7 @@
       isDragging = false;
       thumb.style.transition = 'transform 0.35s cubic-bezier(0.22, 1, 0.36, 1)';
       currentX = 0;
-      thumb.style.transform = 'translateX(0px)';
+      thumb.style.transform = `translateX(0px)`;
     }
 
     thumb.addEventListener('mousedown', e => onDragStart(e.clientX));
@@ -878,7 +1002,7 @@
     });
 
     /* ==================== CUSTOM LOVE NOTE ==================== */
-    const customLoveNote = "මම ඔයාට බනිනවට සොරි.. ඔයාගෙ හිත රිද්දනවටත් සොරි. මම එහෙම කරන එක අඩු කරගන්නම් ඔයට හොද ලයිෆ් එකක් ඉස්සරහට තියෙනවා. ඒ ගැන බය වෙන්න එපා.. මගෙ ඔයාට තිබ්බ ආදරේ කවදාවත් නැති වෙන්නෙ නෑ ඔයාගේ තැන නැති කරන්න බෑ. ඒකයි මන් තනියම ඉන්නවා කියලා හිතාගෙන ඉන්නේ බලමු ඉතින් ඉස්සරහට වෙන දෙයක් වෙයි.. හැබැයි මන් ඔයාට ගොඩක් ආදරෙයි. මගෙ මැනික. ❤️";
+    const customLoveNote = "මම ඔයාට බනිනවට සොරි.. ඔයාගෙ හිත රිද්දනවටත් සොරි. මම එහෙම කරන එක අඩු කරගන්නම් ඔයට හොද ලයිෆ් එකක් ඉස්සරහට තියෙනවා. ඒ ගැන බය වෙන්න එපා.. මගෙ ඔයාට තිබ්බ ආදරේ කවදාවත් නැති වෙන්නෙ නෑ, ඔයාගේ තැන නැති කරන්න බෑ. ඒකයි මන් තනියම ඉන්නවා කියලා හිතාගෙන ඉන්නේ බලමු ඉතින් ඉස්සරහට වෙන දෙයක් වෙයි.. හැබැයි මන් ඔයාට ගොඩක් ආදරෙයි. මගෙ මැනික. ❤️";
     const notePopup = document.getElementById('love-note-popup');
 
     document.getElementById('note-btn').addEventListener('click', () => {
