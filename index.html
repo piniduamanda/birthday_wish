@@ -1071,6 +1071,7 @@
     const notePopup = document.getElementById('love-note-popup');
 
     document.getElementById('note-btn').addEventListener('click', () => {
+      playFireworkWhistleSound();
       notePopup.style.display = 'block';
       notePopup.textContent = customLoveNote;
       launchBurst(50);
