@@ -1,0 +1,1011 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Happy Birthday, My Love!</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Great Vibes for romantic script, Playfair Display for elegance, Poppins for clean UI -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;0,700;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-rose: #ff4d79;
+            --deep-plum: #1a091d;
+            --gold-accent: #ffd166;
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+            user-select: none;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+            background: radial-gradient(circle at 50% 30%, #2d1136 0%, #140718 65%, #09030b 100%);
+            color: #fff;
+            overflow-x: hidden;
+            min-height: 100vh;
+            min-height: 100dvh;
+        }
+
+        .font-script {
+            font-family: 'Great Vibes', cursive;
+        }
+
+        .font-serif-elegant {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Full-screen background celebration canvas */
+        #celebrationCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 5;
+        }
+
+        /* Ambient Glowing Orbs in Background */
+        .ambient-orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.45;
+            pointer-events: none;
+            z-index: 1;
+            animation: floatOrb 12s infinite alternate ease-in-out;
+        }
+
+        @keyframes floatOrb {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(30px, -40px) scale(1.15); }
+        }
+
+        /* ==================== ENVELOPE 3D STYLES ==================== */
+        #envelopeStage {
+            position: fixed;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 30;
+            transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+            padding: 1.5rem;
+        }
+
+        #envelopeStage.opened-hide {
+            opacity: 0;
+            transform: scale(1.15) translateY(-40px);
+            pointer-events: none;
+        }
+
+        .envelope-wrapper {
+            position: relative;
+            width: min(340px, 88vw);
+            height: min(230px, 60vw);
+            perspective: 1200px;
+            cursor: grab;
+            touch-action: none;
+            animation: gentleFloat 3.5s ease-in-out infinite;
+        }
+
+        .envelope-wrapper:active {
+            cursor: grabbing;
+        }
+
+        @keyframes gentleFloat {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(0.8deg); }
+        }
+
+        /* Envelope Back Base */
+        .envelope-back {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(145deg, #b82952, #7a1433);
+            border-radius: 16px;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65), 0 0 40px rgba(255, 77, 121, 0.25);
+        }
+
+        /* Inner Letter Preview Card */
+        .letter-peek {
+            position: absolute;
+            left: 6%;
+            right: 6%;
+            bottom: 8%;
+            height: 84%;
+            background: linear-gradient(180deg, #fffdf9 0%, #fff0f4 100%);
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            padding-top: 22px;
+            color: #881337;
+            transition: transform 0.75s cubic-bezier(0.34, 1.56, 0.64, 1);
+            z-index: 2;
+        }
+
+        .envelope-wrapper.is-open .letter-peek {
+            transform: translateY(-115px) scale(1.04);
+        }
+
+        /* Envelope Front Pocket Flaps (Left, Right, Bottom) */
+        .envelope-front {
+            position: absolute;
+            inset: 0;
+            z-index: 3;
+            pointer-events: none;
+            border-radius: 16px;
+            overflow: hidden;
+        }
+
+        .envelope-front::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, #e13b68 0%, #c22550 50%, #9e193e 100%);
+            clip-path: polygon(0 0, 52% 55%, 0 100%);
+        }
+
+        .envelope-front::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(225deg, #d63360 0%, #b52049 50%, #8f1537 100%);
+            clip-path: polygon(100% 0, 48% 55%, 100% 100%);
+        }
+
+        .envelope-bottom-flap {
+            position: absolute;
+            inset: 0;
+            z-index: 4;
+            background: linear-gradient(0deg, #c92a56 0%, #e64572 100%);
+            clip-path: polygon(0 100%, 50% 46%, 100% 100%);
+            border-radius: 0 0 16px 16px;
+            pointer-events: none;
+            filter: drop-shadow(0 -4px 8px rgba(0, 0, 0, 0.2));
+        }
+
+        /* Top Flap with 3D Rotation */
+        .envelope-top-flap {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 62%;
+            background: linear-gradient(180deg, #ff5c8a 0%, #d42c5b 100%);
+            clip-path: polygon(0 0, 100% 0, 50% 100%);
+            transform-origin: top center;
+            transition: transform 0.65s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 5;
+            border-radius: 16px 16px 0 0;
+            filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.28));
+        }
+
+        .envelope-wrapper.is-open .envelope-top-flap {
+            transform: rotateX(180deg);
+            z-index: 1;
+        }
+
+        /* Golden Wax Seal Heart */
+        .wax-seal {
+            position: absolute;
+            top: 52%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 58px;
+            height: 58px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, #ffe082, #d49b27 70%, #9c6b10 100%);
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45), inset 0 2px 4px rgba(255, 255, 255, 0.6);
+            z-index: 6;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.4s ease, opacity 0.4s ease;
+        }
+
+        .envelope-wrapper.is-open .wax-seal {
+            opacity: 0;
+            transform: translate(-50%, -50%) scale(0.4);
+        }
+
+        /* Swipe Track Pill */
+        .swipe-track {
+            position: relative;
+            width: min(290px, 82vw);
+            height: 56px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 209, 102, 0.35);
+            border-radius: 999px;
+            margin-top: 2.25rem;
+            display: flex;
+            align-items: center;
+            padding: 5px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+            overflow: hidden;
+        }
+
+        .swipe-thumb {
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #ff4d79, #ff8fa3);
+            box-shadow: 0 0 20px rgba(255, 77, 121, 0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: grab;
+            z-index: 2;
+            touch-action: none;
+            transition: transform 0.15s ease-out;
+        }
+
+        .swipe-shimmer-text {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding-left: 36px;
+            font-size: 0.88rem;
+            font-weight: 500;
+            letter-spacing: 0.04em;
+            background: linear-gradient(90deg, rgba(255,255,255,0.45) 0%, #fff 50%, rgba(255,255,255,0.45) 100%);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shimmerText 2.5s linear infinite;
+            pointer-events: none;
+        }
+
+        @keyframes shimmerText {
+            0% { background-position: 200% center; }
+            100% { background-position: -200% center; }
+        }
+
+        /* ==================== MAIN BIRTHDAY CARD STAGE ==================== */
+        #birthdayStage {
+            position: relative;
+            z-index: 20;
+            min-height: 100vh;
+            min-height: 100dvh;
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 4.5rem 1.25rem 3rem;
+            opacity: 0;
+            transform: translateY(30px) scale(0.96);
+            transition: opacity 1s ease, transform 1s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        #birthdayStage.visible {
+            display: flex;
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        .glass-card {
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.11), rgba(255, 255, 255, 0.04));
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(255, 214, 224, 0.25);
+            box-shadow: 0 25px 70px rgba(0, 0, 0, 0.55), inset 0 0 30px rgba(255, 117, 143, 0.12);
+            border-radius: 28px;
+        }
+
+        .gold-glow-text {
+            background: linear-gradient(135deg, #fff5d6 0%, #ffd166 45%, #ff8fa3 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 4px 18px rgba(255, 143, 163, 0.4));
+        }
+
+        /* Candle Flame Animation */
+        .candle-flame {
+            width: 16px;
+            height: 26px;
+            background: radial-gradient(ellipse at bottom, #fff 10%, #ffd166 50%, #ff5400 95%);
+            border-radius: 50% 50% 35% 35%;
+            box-shadow: 0 0 18px #ffd166, 0 0 35px #ff758f;
+            animation: flicker 0.18s infinite alternate;
+            transform-origin: bottom center;
+            transition: opacity 0.4s ease, transform 0.4s ease;
+        }
+
+        .candle-flame.blown-out {
+            opacity: 0;
+            transform: scale(0.1) translateY(-10px);
+        }
+
+        @keyframes flicker {
+            0% { transform: scale(1) rotate(-2deg); }
+            100% { transform: scale(1.08, 0.94) rotate(2deg); }
+        }
+
+        /* Heartbeat animation */
+        .pulse-heart {
+            display: inline-block;
+            animation: heartBeat 1.3s infinite ease-in-out;
+        }
+
+        @keyframes heartBeat {
+            0%, 100% { transform: scale(1); }
+            15% { transform: scale(1.25); }
+            30% { transform: scale(1); }
+            45% { transform: scale(1.18); }
+            60% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Ambient Soft Lighting Orbs -->
+    <div class="ambient-orb w-80 h-80 bg-pink-600 top-[-5%] left-[-10%]"></div>
+    <div class="ambient-orb w-96 h-96 bg-purple-700 bottom-[-10%] right-[-10%]" style="animation-delay: -4s;"></div>
+    <div class="ambient-orb w-64 h-64 bg-amber-400 top-[40%] left-[60%]" style="animation-delay: -8s; opacity: 0.22;"></div>
+
+    <!-- Full-Screen Dynamic Celebration Canvas (Confetti, Hearts, Sparkles) -->
+    <canvas id="celebrationCanvas"></canvas>
+
+    <!-- Floating Audio & Replay Controls (Appears after opening) -->
+    <div id="topControls" class="fixed top-4 right-4 z-40 hidden items-center gap-2">
+        <button id="replayVoiceBtn" title="Say Happy Birthday Again" class="px-3.5 py-2 rounded-full bg-white/10 hover:bg-white/20 backdrop-blur-md border border-pink-300/30 text-xs font-medium text-pink-100 flex items-center gap-1.5 transition active:scale-95 shadow-lg">
+            <span>🗣️</span>
+            <span class="hidden sm:inline">Voice Wish</span>
+        </button>
+        <button id="musicToggleBtn" title="Toggle Birthday Melody" class="px-3.5 py-2 rounded-full bg-pink-500/80 hover:bg-pink-500 backdrop-blur-md border border-pink-200/40 text-xs font-medium text-white flex items-center gap-1.5 transition active:scale-95 shadow-lg">
+            <span id="musicIcon">🎵</span>
+            <span id="musicLabel">Music On</span>
+        </button>
+    </div>
+
+    <!-- ==================== STAGE 1: INTERACTIVE SWIPE ENVELOPE ==================== -->
+    <section id="envelopeStage">
+        <div class="text-center mb-7">
+            <p class="uppercase tracking-[0.28em] text-xs text-amber-200/80 font-medium mb-2">Special Delivery For You</p>
+            <h1 class="font-script text-4xl sm:text-5xl text-pink-100 drop-shadow">A Little Surprise Inside...</h1>
+        </div>
+
+        <!-- 3D Romantic Envelope -->
+        <div id="envelopeBox" class="envelope-wrapper" aria-label="Swipe to open birthday letter">
+            <div class="envelope-back"></div>
+            
+            <!-- Inner Card Peek -->
+            <div class="letter-peek">
+                <span class="text-xs uppercase tracking-widest text-rose-400 font-semibold">For My Favorite Person</span>
+                <p class="font-script text-3xl text-rose-600 mt-1">Happy Birthday!</p>
+                <div class="w-12 h-0.5 bg-rose-200 my-2 rounded-full"></div>
+                <p class="text-[11px] text-rose-400 px-6 text-center">You make every single day brighter just by being you...</p>
+            </div>
+
+            <!-- Envelope Flaps -->
+            <div class="envelope-front"></div>
+            <div class="envelope-bottom-flap"></div>
+            <div class="envelope-top-flap"></div>
+
+            <!-- Golden Heart Wax Seal -->
+            <div class="wax-seal">
+                <svg class="w-7 h-7 text-rose-900 drop-shadow-sm" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                </svg>
+            </div>
+        </div>
+
+        <!-- Interactive Swipe-to-Open Slider -->
+        <div id="swipeTrack" class="swipe-track">
+            <div id="swipeThumb" class="swipe-thumb">
+                <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13 5l7 7-7 7M5 5l7 7-7 7"/>
+                </svg>
+            </div>
+            <div class="swipe-shimmer-text">Swipe right or swipe up on letter</div>
+        </div>
+
+        <p class="text-xs text-pink-200/60 mt-4 tracking-wide">Turn up your volume for a sweet surprise ✨</p>
+    </section>
+
+    <!-- ==================== STAGE 2: MAIN BIRTHDAY CELEBRATION ==================== -->
+    <main id="birthdayStage">
+        <div class="glass-card w-full max-w-xl p-6 sm:p-10 text-center relative overflow-hidden">
+            
+            <!-- Top Decorative Badge -->
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-pink-500/20 border border-pink-300/30 text-amber-200 text-xs font-medium tracking-widest uppercase mb-5">
+                <span>✨</span>
+                <span>Celebrating You Today</span>
+                <span>✨</span>
+            </div>
+
+            <!-- Main Headline -->
+            <h1 class="font-script text-6xl sm:text-7xl gold-glow-text leading-tight mb-2">
+                Happy Birthday!
+            </h1>
+            <h2 class="font-serif-elegant italic text-xl sm:text-2xl text-pink-100/95 mb-6">
+                To the most wonderful girl in my world <span class="pulse-heart text-rose-400">❤️</span>
+            </h2>
+
+            <!-- Interactive Birthday Cake & Candle -->
+            <div class="my-6 flex flex-col items-center justify-center">
+                <div class="relative flex flex-col items-center">
+                    <!-- Glowing Flame -->
+                    <div id="candleFlame" class="candle-flame mb-1"></div>
+                    <!-- Candle Stick -->
+                    <div class="w-3 h-9 rounded-t-sm bg-gradient-to-b from-amber-100 via-pink-200 to-rose-400 border border-white/40 shadow"></div>
+                    <!-- Cake Top Layer -->
+                    <div class="w-36 h-10 bg-gradient-to-r from-rose-400 via-pink-300 to-rose-400 rounded-t-2xl relative shadow-md border-b-4 border-white/80 flex items-center justify-around px-2">
+                        <span class="w-2 h-2 rounded-full bg-amber-200"></span>
+                        <span class="w-2 h-2 rounded-full bg-white"></span>
+                        <span class="w-2 h-2 rounded-full bg-amber-200"></span>
+                        <span class="w-2 h-2 rounded-full bg-white"></span>
+                    </div>
+                    <!-- Cake Bottom Layer -->
+                    <div class="w-44 h-12 bg-gradient-to-r from-rose-600 via-pink-500 to-rose-600 rounded-b-xl shadow-xl flex items-center justify-center">
+                        <span class="font-script text-xl text-amber-100 tracking-wide">Make a Wish</span>
+                    </div>
+                </div>
+
+                <button id="wishBtn" class="mt-4 px-5 py-2 rounded-full bg-gradient-to-r from-amber-400 to-pink-500 hover:from-amber-300 hover:to-pink-400 text-slate-950 font-semibold text-xs sm:text-sm shadow-lg shadow-pink-500/30 transition transform active:scale-95">
+                    🕯️ Tap to Blow Candle & Celebrate
+                </button>
+                <p id="wishFeedback" class="text-xs text-amber-200 mt-2 h-4 opacity-0 transition-opacity duration-500">
+                    May all your sweetest dreams come true! ✨
+                </p>
+            </div>
+
+            <!-- Heartfelt Romantic Love Note -->
+            <div class="bg-black/25 rounded-2xl p-5 sm:p-6 border border-white/10 text-left space-y-3.5 text-sm sm:text-base text-pink-50/90 leading-relaxed font-light">
+                <p>
+                    Today is all about celebrating the incredible person you are. From your brightest smile to the warmth you bring into my life every single day, I am endlessly grateful to have you by my side.
+                </p>
+                <p>
+                    May this new chapter of your life overflow with pure happiness, unforgettable adventures, laughter, and all the love your heart can hold.
+                </p>
+                <p class="font-serif-elegant italic text-amber-200 text-right pt-2 text-base sm:text-lg">
+                    Forever yours, with all my love 💕
+                </p>
+            </div>
+
+            <!-- Interactive Love Notes / Reasons Drawer -->
+            <div class="mt-6 pt-4 border-t border-white/10 flex flex-col items-center">
+                <button id="loveNoteBtn" class="px-6 py-2.5 rounded-full bg-white/10 hover:bg-white/20 border border-pink-300/35 text-pink-100 text-xs sm:text-sm font-medium transition flex items-center gap-2 active:scale-95">
+                    <span>💌</span>
+                    <span>Tap for a Sweet Love Note</span>
+                </button>
+                <div id="loveNoteDisplay" class="mt-3 min-h-[2.5rem] flex items-center justify-center px-3">
+                    <p id="loveNoteText" class="text-xs sm:text-sm italic text-amber-200/95 transition-all duration-300"></p>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <script>
+        /**
+         * ============================================================================
+         * 1. CONTINUOUS CELEBRATION PARTICLE ENGINE (Confetti, Hearts & Sparkles)
+         * ============================================================================
+         */
+        const canvas = document.getElementById('celebrationCanvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        let celebrationIntensity = 'ambient'; // 'ambient' before open, 'party' after open
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        const palette = [
+            '#ff4d79', '#ff8fa3', '#ffd166', '#ffffff', 
+            '#c77dff', '#ff758f', '#ffb3c1', '#fde4cf'
+        ];
+
+        class CelebrationParticle {
+            constructor(burst = false, originX = null, originY = null) {
+                this.reset(burst, originX, originY);
+            }
+
+            reset(burst = false, originX = null, originY = null) {
+                const types = celebrationIntensity === 'ambient' 
+                    ? ['sparkle', 'heart'] 
+                    : ['confetti', 'confetti', 'heart', 'sparkle'];
+                this.type = types[Math.floor(Math.random() * types.length)];
+                this.color = palette[Math.floor(Math.random() * palette.length)];
+                
+                if (burst && originX !== null && originY !== null) {
+                    this.x = originX;
+                    this.y = originY;
+                    const angle = Math.random() * Math.PI * 2;
+                    const speed = Math.random() * 11 + 4;
+                    this.vx = Math.cos(angle) * speed;
+                    this.vy = Math.sin(angle) * speed - 4;
+                    this.gravity = 0.22;
+                    this.isBurst = true;
+                } else {
+                    this.x = Math.random() * canvas.width;
+                    this.y = this.type === 'heart' 
+                        ? canvas.height + Math.random() * 60 
+                        : -20 - Math.random() * canvas.height * 0.5;
+                    this.vx = (Math.random() - 0.5) * 1.6;
+                    this.vy = this.type === 'heart' 
+                        ? -(Math.random() * 1.4 + 0.7) 
+                        : (Math.random() * 2.2 + 1.2);
+                    this.gravity = 0;
+                    this.isBurst = false;
+                }
+
+                this.size = this.type === 'confetti' 
+                    ? Math.random() * 7 + 5 
+                    : (this.type === 'heart' ? Math.random() * 9 + 7 : Math.random() * 3 + 1.5);
+                this.rotation = Math.random() * 360;
+                this.rotationSpeed = (Math.random() - 0.5) * 7;
+                this.wobble = Math.random() * Math.PI * 2;
+                this.wobbleSpeed = Math.random() * 0.06 + 0.02;
+                this.opacity = Math.random() * 0.5 + 0.5;
+            }
+
+            update() {
+                this.wobble += this.wobbleSpeed;
+                this.x += this.vx + Math.sin(this.wobble) * 0.6;
+                this.y += this.vy;
+                this.vy += this.gravity;
+                this.rotation += this.rotationSpeed;
+
+                if (this.isBurst) {
+                    this.vx *= 0.98;
+                    this.opacity -= 0.008;
+                    if (this.opacity <= 0) {
+                        this.reset(false);
+                    }
+                } else {
+                    if (this.type === 'heart' && this.y < -30) {
+                        this.reset(false);
+                    } else if (this.type !== 'heart' && this.y > canvas.height + 30) {
+                        this.reset(false);
+                    }
+                }
+            }
+
+            draw() {
+                ctx.save();
+                ctx.globalAlpha = Math.max(0, this.opacity);
+                ctx.translate(this.x, this.y);
+                ctx.rotate((this.rotation * Math.PI) / 180);
+
+                if (this.type === 'confetti') {
+                    ctx.fillStyle = this.color;
+                    // Simulate 3D fluttering ribbon
+                    const scaleY = Math.cos(this.wobble * 1.5);
+                    ctx.scale(1, Math.abs(scaleY) < 0.2 ? 0.2 : scaleY);
+                    ctx.fillRect(-this.size / 2, -this.size / 4, this.size, this.size / 2);
+                } else if (this.type === 'heart') {
+                    ctx.fillStyle = this.color;
+                    const s = this.size / 15;
+                    ctx.scale(s, s);
+                    ctx.beginPath();
+                    ctx.moveTo(0, 4);
+                    ctx.bezierCurveTo(-8, -4, -15, 4, 0, 15);
+                    ctx.bezierCurveTo(15, 4, 8, -4, 0, 4);
+                    ctx.fill();
+                } else {
+                    // Glowing Sparkle
+                    ctx.fillStyle = this.color;
+                    ctx.shadowBlur = 10;
+                    ctx.shadowColor = this.color;
+                    ctx.beginPath();
+                    ctx.arc(0, 0, this.size, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+
+                ctx.restore();
+            }
+        }
+
+        function initParticles(count) {
+            particles = [];
+            for (let i = 0; i < count; i++) {
+                particles.push(new CelebrationParticle(false));
+            }
+        }
+
+        function triggerConfettiBurst(x = canvas.width / 2, y = canvas.height / 2, amount = 95) {
+            for (let i = 0; i < amount; i++) {
+                particles.push(new CelebrationParticle(true, x, y));
+            }
+            // Cap total particles for smooth 60fps mobile performance
+            if (particles.length > 260) {
+                particles.splice(0, particles.length - 260);
+            }
+        }
+
+        function animateParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            for (let i = 0; i < particles.length; i++) {
+                particles[i].update();
+                particles[i].draw();
+            }
+            requestAnimationFrame(animateParticles);
+        }
+
+        // Start with gentle ambient hearts & sparkles
+        initParticles(35);
+        animateParticles();
+
+        /**
+         * ============================================================================
+         * 2. VOICE GREETING ("Happy Birthday!") & CONTINUOUS MELODY ENGINE
+         * ============================================================================
+         */
+        let audioCtx = null;
+        let isMusicPlaying = false;
+        let melodyTimer = null;
+        let currentNoteIndex = 0;
+
+        // Speak "Happy Birthday, my love!" clearly in English using Web Speech API
+        function speakBirthdayGreeting() {
+            try {
+                if ('speechSynthesis' in window) {
+                    window.speechSynthesis.cancel();
+                    const utterance = new SpeechSynthesisUtterance("Happy Birthday, my love! Wishing you the happiest day ever!");
+                    utterance.lang = 'en-US';
+                    utterance.rate = 0.94;
+                    utterance.pitch = 1.12;
+                    utterance.volume = 1.0;
+
+                    // Prefer a soft natural English female voice if available on device
+                    const voices = window.speechSynthesis.getVoices();
+                    const preferredVoice = voices.find(v => 
+                        v.lang.startsWith('en') && 
+                        (v.name.includes('Female') || v.name.includes('Samantha') || v.name.includes('Google US English') || v.name.includes('Victoria'))
+                    ) || voices.find(v => v.lang.startsWith('en'));
+
+                    if (preferredVoice) {
+                        utterance.voice = preferredVoice;
+                    }
+
+                    window.speechSynthesis.speak(utterance);
+                }
+            } catch (err) {
+                console.warn('Speech synthesis unavailable:', err);
+            }
+        }
+
+        // Preload voices list
+        if ('speechSynthesis' in window) {
+            window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+        }
+
+        // Full "Happy Birthday to You" Music-Box Synth Sequence (Key of F Major)
+        const NOTE_FREQ = {
+            C4: 261.63, D4: 293.66, E4: 329.63, F4: 349.23,
+            G4: 392.00, A4: 440.00, Bb4: 466.16, C5: 523.25,
+            D5: 587.33, E5: 659.25, F5: 698.46
+        };
+
+        const HAPPY_BIRTHDAY_MELODY = [
+            // "Hap-py Birth-day to you"
+            { note: 'C4', dur: 0.35, chord: ['F4', 'A4'] },
+            { note: 'C4', dur: 0.25 },
+            { note: 'D4', dur: 0.60, chord: ['F4', 'A4'] },
+            { note: 'C4', dur: 0.60 },
+            { note: 'F4', dur: 0.60, chord: ['C4', 'A4'] },
+            { note: 'E4', dur: 1.10, chord: ['C4', 'G4'] },
+
+            // "Hap-py Birth-day to you"
+            { note: 'C4', dur: 0.35 },
+            { note: 'C4', dur: 0.25 },
+            { note: 'D4', dur: 0.60, chord: ['C4', 'G4'] },
+            { note: 'C4', dur: 0.60 },
+            { note: 'G4', dur: 0.60, chord: ['C4', 'E4'] },
+            { note: 'F4', dur: 1.10, chord: ['F4', 'A4'] },
+
+            // "Hap-py Birth-day dear my love"
+            { note: 'C4', dur: 0.35 },
+            { note: 'C4', dur: 0.25 },
+            { note: 'C5', dur: 0.60, chord: ['F4', 'A4'] },
+            { note: 'A4', dur: 0.60 },
+            { note: 'F4', dur: 0.60, chord: ['D4', 'Bb4'] },
+            { note: 'E4', dur: 0.60 },
+            { note: 'D4', dur: 1.10, chord: ['D4', 'Bb4'] },
+
+            // "Hap-py Birth-day to you"
+            { note: 'Bb4', dur: 0.35 },
+            { note: 'Bb4', dur: 0.25 },
+            { note: 'A4', dur: 0.60, chord: ['F4', 'C5'] },
+            { note: 'F4', dur: 0.60 },
+            { note: 'G4', dur: 0.60, chord: ['C4', 'E4'] },
+            { note: 'F4', dur: 1.40, chord: ['F4', 'A4', 'C5'] }
+        ];
+
+        function playMusicBoxTone(freq, duration, volume = 0.14) {
+            if (!audioCtx || !isMusicPlaying) return;
+            const now = audioCtx.currentTime;
+
+            const osc = audioCtx.createOscillator();
+            const subOsc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, now);
+
+            // Soft harmonic shimmer an octave higher
+            subOsc.type = 'triangle';
+            subOsc.frequency.setValueAtTime(freq * 2, now);
+
+            const subGain = audioCtx.createGain();
+            subGain.gain.setValueAtTime(0.18, now);
+
+            gain.gain.setValueAtTime(0.0001, now);
+            gain.gain.exponentialRampToValueAtTime(volume, now + 0.03);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + duration + 0.45);
+
+            osc.connect(gain);
+            subOsc.connect(subGain);
+            subGain.connect(gain);
+            gain.connect(audioCtx.destination);
+
+            osc.start(now);
+            subOsc.start(now);
+            osc.stop(now + duration + 0.5);
+            subOsc.stop(now + duration + 0.5);
+        }
+
+        function scheduleNextNote() {
+            if (!isMusicPlaying) return;
+
+            const step = HAPPY_BIRTHDAY_MELODY[currentNoteIndex];
+            playMusicBoxTone(NOTE_FREQ[step.note], step.dur, 0.15);
+
+            if (step.chord) {
+                step.chord.forEach(chordNote => {
+                    playMusicBoxTone(NOTE_FREQ[chordNote] * 0.5, step.dur + 0.3, 0.06);
+                });
+            }
+
+            currentNoteIndex = (currentNoteIndex + 1) % HAPPY_BIRTHDAY_MELODY.length;
+            const pauseBetweenLoops = currentNoteIndex === 0 ? 700 : 0;
+            melodyTimer = setTimeout(scheduleNextNote, step.dur * 1000 + pauseBetweenLoops);
+        }
+
+        function startBirthdayMusic() {
+            if (!audioCtx) {
+                const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                audioCtx = new AudioContextClass();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+            if (!isMusicPlaying) {
+                isMusicPlaying = true;
+                currentNoteIndex = 0;
+                scheduleNextNote();
+                updateMusicButtonUI();
+            }
+        }
+
+        function toggleBirthdayMusic() {
+            if (isMusicPlaying) {
+                isMusicPlaying = false;
+                clearTimeout(melodyTimer);
+            } else {
+                startBirthdayMusic();
+            }
+            updateMusicButtonUI();
+        }
+
+        function updateMusicButtonUI() {
+            const icon = document.getElementById('musicIcon');
+            const label = document.getElementById('musicLabel');
+            if (isMusicPlaying) {
+                icon.textContent = '🎵';
+                label.textContent = 'Music On';
+            } else {
+                icon.textContent = '🔇';
+                label.textContent = 'Muted';
+            }
+        }
+
+        /**
+         * ============================================================================
+         * 3. SWIPE-TO-OPEN ENVELOPE INTERACTION (Slider + Envelope Drag + Tap)
+         * ============================================================================
+         */
+        const envelopeStage = document.getElementById('envelopeStage');
+        const envelopeBox = document.getElementById('envelopeBox');
+        const swipeTrack = document.getElementById('swipeTrack');
+        const swipeThumb = document.getElementById('swipeThumb');
+        const birthdayStage = document.getElementById('birthdayStage');
+        const topControls = document.getElementById('topControls');
+
+        let hasOpened = false;
+
+        function openSurprise() {
+            if (hasOpened) return;
+            hasOpened = true;
+
+            // 1. Trigger Voice & Continuous Birthday Melody immediately inside user gesture
+            speakBirthdayGreeting();
+            startBirthdayMusic();
+
+            // 2. Animate Envelope Flap Open & Letter Rise
+            envelopeBox.classList.add('is-open');
+
+            // 3. Upgrade Background Particles to Full Celebration Mode + Burst
+            celebrationIntensity = 'party';
+            initParticles(110);
+            triggerConfettiBurst(window.innerWidth / 2, window.innerHeight / 2, 110);
+
+            // 4. Transition smoothly from Envelope Screen to Main Birthday Card
+            setTimeout(() => {
+                envelopeStage.classList.add('opened-hide');
+                setTimeout(() => {
+                    envelopeStage.style.display = 'none';
+                    birthdayStage.classList.add('visible');
+                    topControls.classList.remove('hidden');
+                    topControls.classList.add('flex');
+                    // Second celebratory burst upon card reveal
+                    triggerConfettiBurst(window.innerWidth * 0.25, window.innerHeight * 0.35, 50);
+                    triggerConfettiBurst(window.innerWidth * 0.75, window.innerHeight * 0.35, 50);
+                }, 650);
+            }, 950);
+        }
+
+        // Horizontal Swipe Slider Logic
+        let isDraggingThumb = false;
+        let thumbStartX = 0;
+
+        function handleThumbStart(clientX) {
+            if (hasOpened) return;
+            isDraggingThumb = true;
+            thumbStartX = clientX;
+            swipeThumb.style.transition = 'none';
+        }
+
+        function handleThumbMove(clientX) {
+            if (!isDraggingThumb || hasOpened) return;
+            const maxSlide = swipeTrack.clientWidth - swipeThumb.clientWidth - 10;
+            const deltaX = Math.max(0, Math.min(clientX - thumbStartX, maxSlide));
+            swipeThumb.style.transform = `translateX(${deltaX}px)`;
+
+            if (deltaX >= maxSlide * 0.78) {
+                isDraggingThumb = false;
+                swipeThumb.style.transform = `translateX(${maxSlide}px)`;
+                openSurprise();
+            }
+        }
+
+        function handleThumbEnd() {
+            if (!isDraggingThumb || hasOpened) return;
+            isDraggingThumb = false;
+            swipeThumb.style.transition = 'transform 0.3s cubic-bezier(0.22, 1, 0.36, 1)';
+            swipeThumb.style.transform = 'translateX(0px)';
+        }
+
+        swipeThumb.addEventListener('mousedown', e => handleThumbStart(e.clientX));
+        window.addEventListener('mousemove', e => handleThumbMove(e.clientX));
+        window.addEventListener('mouseup', handleThumbEnd);
+
+        swipeThumb.addEventListener('touchstart', e => handleThumbStart(e.touches[0].clientX), { passive: true });
+        window.addEventListener('touchmove', e => handleThumbMove(e.touches[0].clientX), { passive: true });
+        window.addEventListener('touchend', handleThumbEnd);
+
+        // Direct Swipe Up / Swipe Across on the Envelope Itself
+        let envStartX = 0;
+        let envStartY = 0;
+        let isSwipingEnv = false;
+
+        envelopeBox.addEventListener('touchstart', e => {
+            envStartX = e.touches[0].clientX;
+            envStartY = e.touches[0].clientY;
+            isSwipingEnv = true;
+        }, { passive: true });
+
+        envelopeBox.addEventListener('touchmove', e => {
+            if (!isSwipingEnv || hasOpened) return;
+            const dx = e.touches[0].clientX - envStartX;
+            const dy = e.touches[0].clientY - envStartY;
+            if (dy < -45 || Math.abs(dx) > 55) {
+                isSwipingEnv = false;
+                openSurprise();
+            }
+        }, { passive: true });
+
+        envelopeBox.addEventListener('mousedown', e => {
+            envStartX = e.clientX;
+            envStartY = e.clientY;
+            isSwipingEnv = true;
+        });
+
+        window.addEventListener('mousemove', e => {
+            if (!isSwipingEnv || hasOpened) return;
+            const dx = e.clientX - envStartX;
+            const dy = e.clientY - envStartY;
+            if (dy < -45 || Math.abs(dx) > 55) {
+                isSwipingEnv = false;
+                openSurprise();
+            }
+        });
+
+        window.addEventListener('mouseup', () => { isSwipingEnv = false; });
+
+        // Also allow simple click/tap on the envelope seal as a friendly fallback
+        envelopeBox.addEventListener('click', () => openSurprise());
+
+        /**
+         * ============================================================================
+         * 4. INTERACTIVE BIRTHDAY CARD FEATURES (Candle Wish, Love Notes, Audio)
+         * ============================================================================
+         */
+        document.getElementById('musicToggleBtn').addEventListener('click', toggleBirthdayMusic);
+        document.getElementById('replayVoiceBtn').addEventListener('click', () => {
+            speakBirthdayGreeting();
+            triggerConfettiBurst(window.innerWidth / 2, window.innerHeight * 0.25, 45);
+        });
+
+        // Interactive Candle Blow & Relight
+        const wishBtn = document.getElementById('wishBtn');
+        const candleFlame = document.getElementById('candleFlame');
+        const wishFeedback = document.getElementById('wishFeedback');
+        let candleLit = true;
+
+        wishBtn.addEventListener('click', (e) => {
+            const rect = e.target.getBoundingClientRect();
+            const burstX = rect.left + rect.width / 2;
+            const burstY = rect.top;
+
+            if (candleLit) {
+                candleLit = false;
+                candleFlame.classList.add('blown-out');
+                wishBtn.textContent = '✨ Relight Candle';
+                wishFeedback.classList.remove('opacity-0');
+                triggerConfettiBurst(burstX, burstY, 90);
+            } else {
+                candleLit = true;
+                candleFlame.classList.remove('blown-out');
+                wishBtn.textContent = '🕯️ Tap to Blow Candle & Celebrate';
+                wishFeedback.classList.add('opacity-0');
+            }
+        });
+
+        // Sweet Love Notes Cycler
+        const sweetNotes = [
+            "“You are my favorite notification, my happiest thought, and my greatest blessing.”",
+            "“Every moment with you feels like magic. Here’s to many more birthdays together!”",
+            "“Your smile lights up my entire world more than a thousand birthday candles.”",
+            "“Thank you for being the sweetest, kindest, and most amazing girlfriend ever.”",
+            "“I fall in love with you a little more every single day. Happy Birthday, gorgeous!”"
+        ];
+        let noteIdx = 0;
+        const loveNoteBtn = document.getElementById('loveNoteBtn');
+        const loveNoteText = document.getElementById('loveNoteText');
+
+        loveNoteBtn.addEventListener('click', (e) => {
+            loveNoteText.style.opacity = '0';
+            setTimeout(() => {
+                loveNoteText.textContent = sweetNotes[noteIdx];
+                loveNoteText.style.opacity = '1';
+                noteIdx = (noteIdx + 1) % sweetNotes.length;
+            }, 180);
+
+            const rect = e.target.getBoundingClientRect();
+            triggerConfettiBurst(rect.left + rect.width / 2, rect.top, 35);
+        });
+    </script>
+</body>
+</html>
